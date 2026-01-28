@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Examen.ApplicationCore.Domain.Admission>
+
+@{
+    ViewData["Title"] = "details";
+}
+
+<h1>details</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DateAdmission)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MotifAdmission)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NbJours)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ChambreFK)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientFK)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateAdmission)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MotifAdmission)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NbJours)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ChambreFK)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientFK)
+            </td>
+            <td>
+              @*   @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ }) *@
+                    @Html.ActionLink("Details", "Details",controllerName:"Patient",routeValues : new {  id=item.PatientFK  }) 
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
